@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Showcase — Hiep-Bi</title>
+    <meta property="og:title" content="Video Showcase — Hiep-Bi" />
+    <meta property="og:type" content="video.other" />
+    <meta property="og:image" content="./poster.jpg" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #171d2c 0%, #0b0e14 68%);
+        color: #f3efe6;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 16px;
+      }
+      .card {
+        width: 100%;
+        max-width: 520px;
+        background: rgba(19, 23, 34, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      .player-wrap {
+        background: #000;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      video {
+        width: 100%;
+        max-height: 78vh;
+        display: block;
+        background: #000;
+      }
+      .bar {
+        padding: 14px 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .meta {
+        font-size: 13px;
+        color: #a9b2c2;
+      }
+      .meta strong {
+        color: #f3efe6;
+        display: block;
+        font-size: 14px;
+        margin-bottom: 2px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+      .btn {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: #1a2030;
+        color: #f3efe6;
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: border-color 0.2s, background 0.2s;
+      }
+      .btn:hover {
+        border-color: #c8a25a;
+      }
+      .btn-primary {
+        background: #c8a25a;
+        color: #0b0e14;
+        border-color: #c8a25a;
+      }
+      .btn-primary:hover {
+        background: #d8b46d;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="player-wrap">
+        <video controls playsinline preload="metadata" poster="./poster.jpg">
+          <source src="./video.mp4" type="video/mp4" />
+          Trình duyệt của bạn không hỗ trợ phát video HTML5.
+        </video>
+      </div>
+      <div class="bar">
+        <div class="meta">
+          <strong>Video Showcase</strong>
+          <span>H.264 MP4 · 05:15 · Phát trực tiếp trên web</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" id="copyBtn">Copy link</button>
+          <a class="btn btn-primary" href="./video.mp4" download="video.mp4">Tải video</a>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const copyBtn = document.getElementById("copyBtn");
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          copyBtn.textContent = "Đã copy!";
+          setTimeout(() => (copyBtn.textContent = "Copy link"), 1800);
+        } catch {}
+      });
+    </script>
+  </body>
+</html>
